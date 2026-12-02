@@ -128,6 +128,7 @@ def test_unregister_returns_not_found_for_missing_participant(client):
     email = "missing@mergington.edu"
     encoded_activity = quote(activity_name, safe="")
     encoded_email = quote(email, safe="")
+    original_participants = list(activities[activity_name]["participants"])
 
     # Act
     response = client.delete(
@@ -137,6 +138,7 @@ def test_unregister_returns_not_found_for_missing_participant(client):
     # Assert
     assert response.status_code == 404
     assert response.json() == {"detail": "Participant not found"}
+    assert activities[activity_name]["participants"] == original_participants
 
 
 def test_unregister_returns_not_found_for_unknown_activity(client):
